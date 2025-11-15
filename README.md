@@ -1,52 +1,65 @@
-# Chess Library
+# CLI Chess Game
 
-## Overview
-This chess library provides functionality to manage chess games, including the ability to respond to moves based on a given chess position in standard notation. The library is designed to be easy to use and extend, making it suitable for both beginners and advanced users interested in chess programming.
+A command-line chess game built with Python using the `python-chess` library.
 
 ## Features
-- Represents a chessboard and its pieces.
-- Validates moves based on chess rules.
-- Parses and generates standard chess notation.
-- Provides a chess engine to evaluate positions and generate plausible responses to moves.
+
+- Full chess gameplay with standard rules
+- Move validation and game state checking
+- Standard algebraic notation for moves
+- Resignation option
+- Help system with move examples
+- In-place board updates (board refreshes in place instead of scrolling)
 
 ## Installation
-To install the chess library, clone the repository and install the required dependencies:
 
-```bash
-git clone <repository-url>
-cd chess-library
-pip install -r requirements.txt
-```
+1. Clone or download this repository
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
 ## Usage
-Here is a basic example of how to use the chess library:
 
-```python
-from chess import Board, Engine
-
-# Initialize the board
-board = Board()
-
-# Display the current state of the board
-print(board)
-
-# Make a move
-move = "e4"
-response = Engine.generate_response(board, move)
-
-# Display the response
-print("Response to move:", response)
+### Start a new game
+```bash
+python chess_cli.py start
 ```
 
-## Running Tests
-To run the tests for the library, use the following command:
+## Commands
+
+- `start`: Start a new chess game
+- `resign`: Used during gameplay to resign
+
+## Gameplay
+
+### Making Moves
+Enter moves using standard algebraic notation:
+- `e4` - Move pawn to e4
+- `Nf3` - Move knight to f3
+- `Bb5` - Move bishop to b5
+- `O-O` - Castle kingside
+- `O-O-O` - Castle queenside
+- `exd5` - Pawn captures
+- `e8=Q` - Pawn promotion
+
+### Special Commands During Game
+- `resign` - Resign the current game
+- `help` - Show move notation help
+
+## Game End Conditions
+
+The game ends when:
+- Checkmate
+- Stalemate
+- Draw by insufficient material
+- Draw by 75-move rule
+- Draw by fivefold repetition
+- Player resigns
+
+## Examples
 
 ```bash
-pytest tests/
+# Start a new chess game
+python chess_cli.py start
 ```
-
-## Contributing
-Contributions are welcome! Please feel free to submit a pull request or open an issue for any suggestions or improvements.
-
-## License
-This project is licensed under the MIT License. See the LICENSE file for more details.
